@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.11.7] - 2026-12-09
+
 ### Fixed
 
 - The agent install snippet works on TrueNAS SCALE. `/usr` is read-only there and an update
