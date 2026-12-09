@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The agent install snippet works on TrueNAS SCALE. `/usr` is read-only there and an update
+  replaces `/etc`, so the stock Linux snippet failed with "Read-only file system". For a
+  `truenas` instance the snippet now puts the agent on a data pool (`/mnt/<pool>/.orbit-agent`,
+  `ORBIT_POOL` picks the pool), starts it as a transient systemd unit and registers a TrueNAS
+  post-init command, which survives updates. Linux agent 4.4.15 keeps its Checkmk script next
+  to itself instead of at a fixed `/usr/local` path.
+
 ## [4.11.6] - 2026-11-21
 
 ### Security

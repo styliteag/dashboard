@@ -1108,6 +1108,10 @@ defmodule OrbitWeb.InstanceDetailLive do
     |> Enum.join("\n\n")
   end
 
+  # TrueNAS SCALE cannot take the stock Linux paths (`OrbitWeb.TruenasInstall`).
+  defp install_download_cmds(%Instance{device_type: "truenas"}, base, insecure),
+    do: OrbitWeb.TruenasInstall.download_cmds(base, insecure)
+
   # Dispatch on the agent LINE, not on device_type == "linux": proxmox and
   # truenas are Debian-based too — the FreeBSD block's fetch/rc.d/sysrc
   # simply don't exist there ("Proxmox has no fetch", 2026-08-06).
@@ -1157,17 +1161,27 @@ defmodule OrbitWeb.InstanceDetailLive do
       |> Map.merge(cred)
       |> then(&if(insecure, do: Map.put(&1, "insecure_tls", true), else: &1))
 
+    path = install_config_path(inst)
+
     """
-    printf '%s\\n' '#{Jason.encode!(cfg)}' > /usr/local/etc/orbit-agent.conf
-    chmod 600 /usr/local/etc/orbit-agent.conf\
+    printf '%s\\n' '#{Jason.encode!(cfg)}' > #{path}
+    chmod 600 #{path}\
     """
   end
+
+  defp install_config_path(%Instance{device_type: "truenas"}),
+    do: OrbitWeb.TruenasInstall.config_path()
+
+  defp install_config_path(_inst), do: "/usr/local/etc/orbit-agent.conf"
 
   # `restart`, not `enable --now` / `start`: pasting this on a box that already
   # runs an agent (re-enrollment, a move to another dashboard, a repeat of the
   # snippet) must end with the agent running on the NEW config. `--now` leaves
   # a running unit alone with its old config, and on FreeBSD `start` aborts on
   # "daemon: process already running" and the box quietly keeps the old agent.
+  defp install_start_cmd(%Instance{device_type: "truenas"}),
+    do: OrbitWeb.TruenasInstall.start_cmds()
+
   defp install_start_cmd(%Instance{device_type: type}) do
     if Orbit.Agent.Package.linux_line?(type) do
       "systemctl daemon-reload\nsystemctl enable orbit-agent\nsystemctl restart orbit-agent\n" <>

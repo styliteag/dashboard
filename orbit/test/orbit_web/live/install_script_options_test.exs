@@ -46,6 +46,18 @@ defmodule OrbitWeb.InstallScriptOptionsTest do
     assert out =~ ~s("insecure_tls":true)
   end
 
+  test "truenas installs on a data pool and starts through a post-init command" do
+    out = script("truenas", base_url: "https://d.example", insecure: true)
+
+    refute out =~ "/usr/local"
+    refute out =~ "!"
+    refute out =~ ~r/^\s*#/m
+    assert out =~ ~s(curl -kfsSo "$D/orbit_agent.py" https://d.example/api/agent/script-linux)
+    assert out =~ ~s(> "$D/orbit-agent.conf")
+    assert out =~ "-E AGENT_CONFIG=$D/orbit-agent.conf"
+    assert out =~ ~S(\"command\":\"sh $D/start.sh\",\"when\":\"POSTINIT\")
+  end
+
   test "defaults are unchanged: verified, no insecure_tls" do
     out = script("linux", [])
 

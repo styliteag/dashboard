@@ -54,7 +54,7 @@ UTC = timezone.utc
 # in docs/agent-architecture.md). This keeps the agent installable on locked-down
 # boxes (e.g. pfSense CE) and makes self-update a single-file swap.
 
-__version__ = "4.4.14"
+__version__ = "4.4.15"
 
 # Ensure OPNsense tools are reachable — daemon(8) starts without /usr/local/sbin in PATH
 os.environ["PATH"] = (
@@ -702,8 +702,13 @@ def collect_logfiles() -> list:
 # new Checkmk section never needs an agent rollout.
 
 # Where checkmk.update deploys/refreshes our managed copy (a distro-installed
-# /usr/bin/check_mk_agent is never touched).
-_CHECKMK_DEPLOY_PATH = "/usr/local/orbit-agent/check_mk_agent.linux"
+# /usr/bin/check_mk_agent is never touched). Next to the agent itself, which
+# is /usr/local/orbit-agent on a stock install; TrueNAS SCALE keeps the agent
+# on a data pool, because /usr is read-only there.
+_CHECKMK_DEPLOY_PATH = os.path.join(
+    os.path.dirname(os.environ.get("AGENT_SELF_PATH") or os.path.abspath(__file__)),
+    "check_mk_agent.linux",
+)
 
 # An agent the host has installed wins (distro package, or the one a
 # monitoring server rolled out): the host then runs one version of the
