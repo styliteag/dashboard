@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (CVE-2026-133555: code execution via the :log option of forged stream structs) and Phoenix
   LiveView 1.2.17 (CVE-2026-144442: cross-site scripting via dynamic_tag/1 tag names).
 
+### Fixed
+
+- The device type can be changed on the instance edit page. An instance created with the
+  wrong type (a TrueNAS SCALE added as `linux`) showed an install snippet that cannot work
+  on that box, so the agent never connected and the type stayed wrong for good. The same
+  rules as on create apply: a push-only type (`linux`) keeps no base URL.
+
 ## [4.11.7] - 2026-12-09
 
 ### Fixed

@@ -188,7 +188,7 @@ defmodule OrbitWeb.InstanceCreateLive do
                   </option>
                 </select>
               </.field>
-              <.field label="Device type" note="Cannot be changed after creation.">
+              <.field label="Device type">
                 <select name="instance[device_type]" class={input_cls()}>
                   <option
                     :for={t <- Orbit.Instances.device_types()}

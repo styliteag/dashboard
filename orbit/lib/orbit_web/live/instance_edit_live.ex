@@ -67,6 +67,7 @@ defmodule OrbitWeb.InstanceEditLive do
   defp form_from(inst) do
     %{
       "name" => inst.name,
+      "device_type" => inst.device_type,
       "slug" => inst.slug,
       "base_url" => inst.base_url,
       "location" => inst.location,
@@ -313,6 +314,20 @@ defmodule OrbitWeb.InstanceEditLive do
               </.field>
               <.field label="Slug (GUI vhost label)" error={@errors["slug"]}>
                 <input name="instance[slug]" value={@form["slug"]} class={input_cls()} />
+              </.field>
+              <%!-- Editable: a box created with the wrong type (a TrueNAS SCALE
+                   enrolled as linux) gets an install snippet that cannot work
+                   there, so its agent never connects to heal the type. --%>
+              <.field label="Device type">
+                <select name="instance[device_type]" class={input_cls()}>
+                  <option
+                    :for={t <- Instances.device_types()}
+                    value={t}
+                    selected={t == @form["device_type"]}
+                  >
+                    {t}
+                  </option>
+                </select>
               </.field>
               <.field label="Base URL" error={@errors["base_url"]}>
                 <input name="instance[base_url]" value={@form["base_url"]} class={input_cls()} />

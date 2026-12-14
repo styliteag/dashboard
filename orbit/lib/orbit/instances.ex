@@ -76,8 +76,8 @@ defmodule Orbit.Instances do
 
   # -- mutations (instances/service.py port) ---------------------------------
 
-  @editable_fields ~w(name base_url location notes ping_url tags ssl_verify gui_login_enabled
-    shell_enabled ssh_enabled ssh_port ssh_user maintenance firmware_locked)a
+  @editable_fields ~w(name device_type base_url location notes ping_url tags ssl_verify
+    gui_login_enabled shell_enabled ssh_enabled ssh_port ssh_user maintenance firmware_locked)a
 
   @doc """
   Update an instance from string-keyed form params — service.update_instance
@@ -85,10 +85,13 @@ defmodule Orbit.Instances do
   non-empty new one); a rotated ssh key un-pins the host key; empty interval
   strings clear the per-instance override back to the global default; a
   changed slug must be free (SlugConflictError equivalent: {:error, :slug_taken}).
-  A changed push interval is live-applied to a connected agent.
+  A changed push interval is live-applied to a connected agent. A changed
+  device type follows the create rules: a known type, and a push-only type
+  without a base URL (the stored one counts unless the same save clears it).
   """
   def update_instance(%Instance{} = inst, params) do
     with :ok <- Orbit.Instances.Input.validate(params),
+         :ok <- validate_device_type(inst, params),
          {:ok, changes} <- build_changes(inst, params) do
       inst
       |> Ecto.Changeset.change(changes)
@@ -367,6 +370,21 @@ defmodule Orbit.Instances do
     rotated = for s <- ~w(api_key api_secret ssh_key ca_bundle), (params[s] || "") != "", do: s
     if rotated == [], do: safe, else: Map.put(safe, "secrets_rotated", rotated)
   end
+
+  # A box created with the wrong type (a TrueNAS SCALE enrolled as linux) got
+  # an install snippet that cannot work there, so its agent never connected and
+  # heal_device_type/2 never ran: the edit form is the only way out.
+  defp validate_device_type(inst, %{"device_type" => type} = params) do
+    base_url = if Map.has_key?(params, "base_url"), do: params["base_url"], else: inst.base_url
+
+    cond do
+      type not in @device_types -> {:error, :bad_device_type}
+      push_only_type?(type) and presence(base_url) != nil -> {:error, :push_only_no_base_url}
+      true -> :ok
+    end
+  end
+
+  defp validate_device_type(_inst, _params), do: :ok
 
   defp build_changes(inst, params) do
     base =

@@ -48,6 +48,8 @@ defmodule OrbitWeb.InstanceForm do
   def input_error_text(:bad_ca_bundle), do: "CA bundle must contain a PEM certificate"
   def input_error_text(:bad_ssh_port), do: "ssh port must be 1-65535"
   def input_error_text(:bad_interval), do: "intervals must be 5-86400 seconds"
+  def input_error_text(:bad_device_type), do: "pick a device type"
+  def input_error_text(:push_only_no_base_url), do: "push-only device types have no base url"
   def input_error_text(_), do: nil
 
   defp name_error(name), do: if(String.trim(name || "") == "", do: "name is required")
