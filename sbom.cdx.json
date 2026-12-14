@@ -7,7 +7,7 @@
       "type": "application",
       "bom-ref": "stylite-orbit-dashboard",
       "name": "stylite-orbit-dashboard",
-      "version": "4.11.4"
+      "version": "4.11.7"
     }
   },
   "components": [
@@ -41,10 +41,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/bandit@1.15.0",
+      "bom-ref": "pkg:hex/bandit@1.16.0",
       "name": "bandit",
-      "version": "1.15.0",
-      "purl": "pkg:hex/bandit@1.15.0",
+      "version": "1.16.0",
+      "purl": "pkg:hex/bandit@1.16.0",
       "licenses": [
         {
           "license": {
@@ -111,10 +111,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/db_connection@2.10.2",
+      "bom-ref": "pkg:hex/db_connection@2.10.3",
       "name": "db_connection",
-      "version": "2.10.2",
-      "purl": "pkg:hex/db_connection@2.10.2",
+      "version": "2.10.3",
+      "purl": "pkg:hex/db_connection@2.10.3",
       "licenses": [
         {
           "license": {
@@ -125,10 +125,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/decimal@3.2.0",
+      "bom-ref": "pkg:hex/decimal@3.2.1",
       "name": "decimal",
-      "version": "3.2.0",
-      "purl": "pkg:hex/decimal@3.2.0",
+      "version": "3.2.1",
+      "purl": "pkg:hex/decimal@3.2.1",
       "licenses": [
         {
           "license": {
@@ -279,10 +279,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/hpax@1.1.0",
+      "bom-ref": "pkg:hex/hpax@1.1.1",
       "name": "hpax",
-      "version": "1.1.0",
-      "purl": "pkg:hex/hpax@1.1.0",
+      "version": "1.1.1",
+      "purl": "pkg:hex/hpax@1.1.1",
       "licenses": [
         {
           "license": {
@@ -335,10 +335,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/mint@1.11.0",
+      "bom-ref": "pkg:hex/mint@1.12.1",
       "name": "mint",
-      "version": "1.11.0",
-      "purl": "pkg:hex/mint@1.11.0",
+      "version": "1.12.1",
+      "purl": "pkg:hex/mint@1.12.1",
       "licenses": [
         {
           "license": {
@@ -391,10 +391,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/phoenix@1.8.17",
+      "bom-ref": "pkg:hex/phoenix@1.8.19",
       "name": "phoenix",
-      "version": "1.8.17",
-      "purl": "pkg:hex/phoenix@1.8.17",
+      "version": "1.8.19",
+      "purl": "pkg:hex/phoenix@1.8.19",
       "licenses": [
         {
           "license": {
@@ -447,10 +447,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/phoenix_live_view@1.2.15",
+      "bom-ref": "pkg:hex/phoenix_live_view@1.2.17",
       "name": "phoenix_live_view",
-      "version": "1.2.15",
-      "purl": "pkg:hex/phoenix_live_view@1.2.15",
+      "version": "1.2.17",
+      "purl": "pkg:hex/phoenix_live_view@1.2.17",
       "licenses": [
         {
           "license": {
@@ -489,10 +489,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/plug@1.20.4",
+      "bom-ref": "pkg:hex/plug@1.20.6",
       "name": "plug",
-      "version": "1.20.4",
-      "purl": "pkg:hex/plug@1.20.4",
+      "version": "1.20.6",
+      "purl": "pkg:hex/plug@1.20.6",
       "licenses": [
         {
           "license": {
@@ -643,10 +643,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/websock@0.5.3",
+      "bom-ref": "pkg:hex/websock@0.5.4",
       "name": "websock",
-      "version": "0.5.3",
-      "purl": "pkg:hex/websock@0.5.3",
+      "version": "0.5.4",
+      "purl": "pkg:hex/websock@0.5.4",
       "licenses": [
         {
           "license": {

@@ -14,13 +14,13 @@ tooling is excluded as it is not part of the distributed artifact.
 |---|---|---|
 | argon2_elixir | 4.1.3 | Apache-2.0 |
 | asn1_compiler | 0.1.1 | MIT |
-| bandit | 1.15.0 | MIT |
+| bandit | 1.16.0 | MIT |
 | cbor | 1.0.2 | MIT |
 | cc_precompiler | 0.1.11 | Apache-2.0 |
 | comeonin | 5.5.1 | BSD-3-Clause |
 | daisyui | 374d63758f99 | MIT |
-| db_connection | 2.10.2 | Apache-2.0 |
-| decimal | 3.2.0 | Apache-2.0 |
+| db_connection | 2.10.3 | Apache-2.0 |
+| decimal | 3.2.1 | Apache-2.0 |
 | dns_cluster | 0.2.0 | MIT |
 | ecto | 3.14.3 | Apache-2.0 |
 | ecto_mysql_extras | 0.6.3 | Apache-2.0 |
@@ -31,22 +31,22 @@ tooling is excluded as it is not part of the distributed artifact.
 | fine | 0.2.0 | Apache-2.0 |
 | gen_smtp | 1.3.0 | BSD-2-Clause |
 | heroicons | 0435d4ca364a | MIT |
-| hpax | 1.1.0 | Apache-2.0 |
+| hpax | 1.1.1 | Apache-2.0 |
 | jason | 1.4.5 | Apache-2.0 |
 | locus | 2.3.15 | MIT |
 | mime | 2.0.7 | Apache-2.0 |
-| mint | 1.11.0 | Apache-2.0 |
+| mint | 1.12.1 | Apache-2.0 |
 | myxql | 0.9.0 | Apache-2.0 |
 | nimble_options | 1.1.1 | Apache-2.0 |
 | nimble_pool | 1.1.0 | Apache-2.0 |
-| phoenix | 1.8.17 | MIT |
+| phoenix | 1.8.19 | MIT |
 | phoenix_ecto | 4.7.0 | MIT |
 | phoenix_html | 4.4.0 | MIT |
 | phoenix_live_dashboard | 0.8.7 | MIT |
-| phoenix_live_view | 1.2.15 | MIT |
+| phoenix_live_view | 1.2.17 | MIT |
 | phoenix_pubsub | 2.4.1 | MIT |
 | phoenix_template | 1.1.0 | MIT |
-| plug | 1.20.4 | Apache-2.0 |
+| plug | 1.20.6 | Apache-2.0 |
 | plug_crypto | 2.2.1 | Apache-2.0 |
 | ranch | 2.2.0 | ISC |
 | req | 0.6.3 | Apache-2.0 |
@@ -57,7 +57,7 @@ tooling is excluded as it is not part of the distributed artifact.
 | thousand_island | 1.6.0 | MIT |
 | tls_certificate_check | 1.33.0 | MIT |
 | wax_ | 0.7.0 | Apache-2.0 |
-| websock | 0.5.3 | MIT |
+| websock | 0.5.4 | MIT |
 | websock_adapter | 0.7.2 | MIT |
 | x509 | 0.9.2 | BSD-3-Clause |
 
@@ -283,7 +283,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### bandit 1.15.0 — MIT
+### bandit 1.16.0 — MIT
 
 <https://hex.pm/packages/bandit>
 
@@ -595,13 +595,13 @@ MIT — sparse asset checkout bundles no license file.
 Full text: https://github.com/saadeghi/daisyui/blob/master/LICENSE
 ```
 
-### db_connection 2.10.2 — Apache-2.0
+### db_connection 2.10.3 — Apache-2.0
 
 <https://hex.pm/packages/db_connection>
 
 _No license file bundled by the distributor; see the link above._
 
-### decimal 3.2.0 — Apache-2.0
+### decimal 3.2.1 — Apache-2.0
 
 <https://hex.pm/packages/decimal>
 
@@ -1278,7 +1278,7 @@ MIT — sparse asset checkout bundles no license file.
 Full text: https://github.com/tailwindlabs/heroicons/blob/master/LICENSE
 ```
 
-### hpax 1.1.0 — Apache-2.0
+### hpax 1.1.1 — Apache-2.0
 
 <https://hex.pm/packages/hpax>
 
@@ -1529,7 +1529,7 @@ Copyright (c) 2016 Plataformatec.
   limitations under the License.
 ```
 
-### mint 1.11.0 — Apache-2.0
+### mint 1.12.1 — Apache-2.0
 
 <https://hex.pm/packages/mint>
 
@@ -2084,7 +2084,7 @@ Apache License
 
 _No license file bundled by the distributor; see the link above._
 
-### phoenix 1.8.17 — MIT
+### phoenix 1.8.19 — MIT
 
 <https://hex.pm/packages/phoenix>
 
@@ -2196,7 +2196,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### phoenix_live_view 1.2.15 — MIT
+### phoenix_live_view 1.2.17 — MIT
 
 <https://hex.pm/packages/phoenix_live_view>
 
@@ -2283,7 +2283,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### plug 1.20.4 — Apache-2.0
+### plug 1.20.6 — Apache-2.0
 
 <https://hex.pm/packages/plug>
 
@@ -3392,7 +3392,7 @@ Apache License
    limitations under the License.
 ```
 
-### websock 0.5.3 — MIT
+### websock 0.5.4 — MIT
 
 <https://hex.pm/packages/websock>
 
