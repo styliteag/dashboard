@@ -339,16 +339,17 @@ defmodule OrbitWeb.InstancesLive do
 
     # Per-row CRIT/WARN badge — same evaluate→overlay chain as Alerts (the
     # four-surface parity rule), one pass over the caller's visible fleet.
+    # Acked/snoozed alerts drop out of the pill (they stay on /alerts under
+    # Seen/Snoozed) — an acked WARN kept the pill lit forever otherwise.
+    now = DateTime.utc_now()
+    evaluated = Orbit.Checks.Export.evaluated(user, now)
+
     alert_counts =
-      user
-      |> Orbit.Checks.Export.evaluated(DateTime.utc_now())
-      |> Map.new(fn {inst, checks} ->
-        {inst.id,
-         %{
-           crit: Enum.count(checks, &(&1.state == 2)),
-           warn: Enum.count(checks, &(&1.state == 1))
-         }}
-      end)
+      Orbit.Alerts.Lifecycle.unhandled_counts(
+        evaluated,
+        Orbit.Alerts.Lifecycle.states_for(Enum.map(evaluated, fn {inst, _} -> inst.id end)),
+        now
+      )
 
     rows =
       user

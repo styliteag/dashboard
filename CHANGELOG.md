@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Acking or snoozing an alert on the Alerts page now clears the instance's CRIT/WARN pill
+  in the Instances list. The pill counted every failing check, so an acked warning kept
+  the row flagged until the check itself recovered. The alert stays listed on the Alerts
+  page under Seen or Snoozed.
+
 ## [4.11.8] - 2026-12-15
 
 ### Security

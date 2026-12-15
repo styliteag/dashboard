@@ -91,6 +91,32 @@ defmodule Orbit.Alerts.Lifecycle do
     end
   end
 
+  @doc """
+  Per-instance CRIT/WARN counts of checks that still need eyes — the
+  Instances-list pill. Acked or snoozed alerts drop out (user request
+  2026-12-15: acking a warning must clear the row's WARN pill); a check
+  without a lifecycle row counts, like `bucket/2` does.
+
+  `evaluated` is `Orbit.Checks.Export.evaluated/2` output, `states` is
+  `states_for/1` output. Pure.
+  """
+  @spec unhandled_counts([{map(), list()}], map(), DateTime.t()) ::
+          %{optional(term()) => %{crit: non_neg_integer(), warn: non_neg_integer()}}
+  def unhandled_counts(evaluated, states, now) do
+    Map.new(evaluated, fn {inst, checks} ->
+      open =
+        Enum.filter(checks, fn c ->
+          c.state in [1, 2] and bucket(states[{inst.id, to_string(c.key)}], now) == :active
+        end)
+
+      {inst.id,
+       %{
+         crit: Enum.count(open, &(&1.state == 2)),
+         warn: Enum.count(open, &(&1.state == 1))
+       }}
+    end)
+  end
+
   # "Worse" is the ServiceCheck.severity/1 rank, NOT the raw Checkmk int:
   # UNKNOWN (3) ranks below WARN (1), so UNKNOWN→CRIT is a worsening and
   # CRIT→UNKNOWN is not.

@@ -99,6 +99,39 @@ defmodule Orbit.Alerts.LifecycleTest do
     end
   end
 
+  describe "unhandled_counts/3 (instances-list pill: acked/snoozed drop out)" do
+    test "counts only CRIT/WARN checks still in the :active bucket" do
+      checks = [
+        %{key: "cpu", state: 1},
+        %{key: "mem", state: 1},
+        %{key: "disk", state: 2},
+        %{key: "ntp", state: 2},
+        %{key: "dns", state: 3},
+        %{key: "ok", state: 0},
+        # reconciler lags a just-appeared alert by one tick: no row = active
+        %{key: :fresh, state: 1}
+      ]
+
+      states = %{
+        {1, "cpu"} => state(%{acked_at: ~U[2026-08-07 11:00:00Z]}),
+        {1, "disk"} => state(%{check_key: "disk", snoozed_until: ~U[2026-08-07 13:00:00Z]}),
+        # expired snooze needs eyes again
+        {1, "ntp"} => state(%{check_key: "ntp", snoozed_until: ~U[2026-08-07 11:00:00Z]})
+      }
+
+      assert Lifecycle.unhandled_counts([{%{id: 1}, checks}], states, @now) ==
+               %{1 => %{crit: 1, warn: 2}}
+    end
+
+    test "a fully acked instance counts zero — the pill disappears" do
+      checks = [%{key: "cpu", state: 1}]
+      states = %{{7, "cpu"} => state(%{instance_id: 7, acked_at: @now})}
+
+      assert Lifecycle.unhandled_counts([{%{id: 7}, checks}], states, @now) ==
+               %{7 => %{crit: 0, warn: 0}}
+    end
+  end
+
   test "a vanished alert resolves — and a reappearing one would insert fresh" do
     s = state(%{acked_by: "admin", acked_at: @now})
     plan = Lifecycle.plan(%{}, [s], @now)
