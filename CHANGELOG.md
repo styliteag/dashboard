@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- pfSense 2.9.0, 2.9.1, 2.9.2 and 26.07–26.07.2: the firewall agent (4.2.25) can install the
+  pfSense REST API package (pfRest v2.11.1, each package pinned by SHA-256). Before, these
+  versions were refused ("no pinned package for this pfSense version"). Versions that worked
+  keep their pfRest v2.8.2 package.
+
 ## [4.11.11] - 2026-12-15
 
 ### Fixed

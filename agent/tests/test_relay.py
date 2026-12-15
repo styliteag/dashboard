@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 
 import orbit_agent as agent
 import pytest
@@ -332,12 +333,41 @@ def test_install_pfrest_downloads_pinned_verified_asset(monkeypatch):
 
     assert agent._install_pfrest() is True
     # Pinned release tag + per-version asset + the baked hash all feed the download.
-    assert agent._PFREST_VERSION in captured["url"]
-    assert captured["url"].endswith("/pfSense-2.8.1-pkg-RESTAPI.pkg")
-    assert captured["expected"] == agent._PFREST_SHA256["2.8.1"]
+    assert captured["url"] == (
+        "https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/download/v2.8.2/"
+        "pfSense-2.8.1-pkg-RESTAPI.pkg"
+    )
+    assert captured["expected"] == agent._PFREST_PINS["2.8.1"][1]
     # Installs the verified local file, never the raw URL.
     assert captured["cmd"][0:2] == ["pkg-static", "add"]
     assert captured["cmd"][2] == captured["dest"]
+
+
+def test_install_pfrest_pins_its_own_release_per_pfsense_version(monkeypatch):
+    # pfSense 2.9.x/26.07.x come from a newer pfRest release than 2.8.1; each
+    # version downloads from its own pinned release with its own hash.
+    captured = {}
+    states = iter([False, True])
+    monkeypatch.setattr(agent, "_pfrest_installed", lambda: next(states))
+    monkeypatch.setattr(agent, "_read_pfsense_version", lambda: "2.9.2-RELEASE")
+    monkeypatch.setattr(
+        agent, "_download_verified", lambda url, dest, sha: captured.update(url=url, sha=sha) or True
+    )
+    monkeypatch.setattr(agent, "_run", lambda cmd, **k: None)
+
+    assert agent._install_pfrest() is True
+    assert captured["url"] == (
+        "https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/download/v2.11.1/"
+        "pfSense-2.9.2-pkg-RESTAPI.pkg"
+    )
+    assert captured["sha"] == "7e6f45b19bef218100ca9a220f0a652dded0c06844396a9f0c3543d43b4f9fde"
+
+
+def test_pfrest_pins_are_tags_and_sha256(monkeypatch):
+    for version, (tag, sha) in agent._PFREST_PINS.items():
+        assert re.fullmatch(r"\d+(\.\d+){1,2}", version), version
+        assert re.fullmatch(r"v\d+\.\d+\.\d+", tag), tag
+        assert re.fullmatch(r"[0-9a-f]{64}", sha), version
 
 
 def test_install_pfrest_refuses_unpinned_version(monkeypatch):

@@ -58,7 +58,7 @@ UTC = timezone.utc
 # in docs/agent-architecture.md). This keeps the agent installable on locked-down
 # boxes (e.g. pfSense CE) and makes self-update a single-file swap.
 
-__version__ = "4.2.24"
+__version__ = "4.2.25"
 
 # Ensure OPNsense tools are reachable — daemon(8) starts without /usr/local/sbin in PATH
 os.environ["PATH"] = (
@@ -3347,22 +3347,27 @@ echo json_encode(["key"=>"orbit","secret"=>$pw]);
 """
 )
 
-# pfRest release assets are per-pfSense-version (pfSense-<ver>-pkg-RESTAPI.pkg). The
-# release is PINNED (not `latest`) so a compromised future `latest` can't be
-# auto-pulled and installed as root on every managed box, and each per-version asset
-# is verified against a baked SHA-256 before install — an unpinned pfSense version
-# fails closed instead of installing unverified code. Supporting a newer pfSense
-# release means bumping _PFREST_VERSION + adding the asset's hash below, then
-# re-signing the agent (`just sign-agent`).
-_PFREST_VERSION = "v2.8.2"
-_PFREST_RELEASE_BASE = (
-    f"https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/download/{_PFREST_VERSION}"
-)
-_PFREST_SHA256 = {
-    "2.8.1": "488399fa52dc937ef30f358fc7e9cd198b08bcfd87c226a3c5ceec5324262f7e",
-    "25.11.1": "28625d689ff0971ce9ba45ac8f11e6f3efb144ab01621a759e2e21b0f39a4405",
-    "26.03": "5afc0ed21e62a9f39d99b14eef02ef552857d51197c8c8a214f55fa44d662fcb",
-    "26.03.1": "d69252afcfc936e8501f40ac01754cd45bb68b1d3c2ce8627a49a19667f08b5c",
+# pfRest release assets are per-pfSense-version (pfSense-<ver>-pkg-RESTAPI.pkg). Each
+# pfSense version is PINNED to one pfRest release (not `latest`) so a compromised
+# future `latest` can't be auto-pulled and installed as root on every managed box,
+# and its asset is verified against a baked SHA-256 before install — an unpinned
+# pfSense version fails closed instead of installing unverified code. Supporting a
+# newer pfSense release means adding its (release, asset hash) below, then
+# re-signing the agent (`just sign-agent`). Versions keep their release when a newer
+# one is added, so a working box never gets a different package by surprise.
+_PFREST_RELEASE_BASE = "https://github.com/pfrest/pfSense-pkg-RESTAPI/releases/download"
+_PFREST_PINS = {
+    # pfSense version: (pfRest release, sha256 of pfSense-<version>-pkg-RESTAPI.pkg)
+    "2.8.1": ("v2.8.2", "488399fa52dc937ef30f358fc7e9cd198b08bcfd87c226a3c5ceec5324262f7e"),
+    "25.11.1": ("v2.8.2", "28625d689ff0971ce9ba45ac8f11e6f3efb144ab01621a759e2e21b0f39a4405"),
+    "26.03": ("v2.8.2", "5afc0ed21e62a9f39d99b14eef02ef552857d51197c8c8a214f55fa44d662fcb"),
+    "26.03.1": ("v2.8.2", "d69252afcfc936e8501f40ac01754cd45bb68b1d3c2ce8627a49a19667f08b5c"),
+    "2.9.0": ("v2.11.1", "75841988c5954b23a402d331c8b5e1e5453762db3da93078752c70445e940440"),
+    "2.9.1": ("v2.11.1", "db8755e5e297984fc860a306c09b2ad54f050ccd062128db4d8346dbd667ea74"),
+    "2.9.2": ("v2.11.1", "7e6f45b19bef218100ca9a220f0a652dded0c06844396a9f0c3543d43b4f9fde"),
+    "26.07": ("v2.11.1", "3e1ee5660ed97eae9d8553c8d2d18ff7eb48ed9ff5bb47e628cd8c8bb9b5d90b"),
+    "26.07.1": ("v2.11.1", "706245451478ccd90a6fab7901e6c6e4a805ca4ada0e8ec93af2253d135f61d7"),
+    "26.07.2": ("v2.11.1", "cea1617f4ada7f142c20ea4da9c7fe6b214c9b37dc43d485d677b4d8f8df3040"),
 }
 _PFREST_CLI = "/usr/local/bin/pfsense-restapi"
 
@@ -3411,21 +3416,18 @@ def _install_pfrest() -> bool:
     version = _read_pfsense_version().split("-")[0]  # "2.8.1-RELEASE" -> "2.8.1"
     if not version:
         return False
-    expected = _PFREST_SHA256.get(version)
-    if not expected:
-        log.error(
-            "relay: no pinned pfRest hash for pfSense %s (pin %s); refusing install",
-            version,
-            _PFREST_VERSION,
-        )
+    pin = _PFREST_PINS.get(version)
+    if not pin:
+        log.error("relay: no pinned pfRest package for pfSense %s; refusing install", version)
         return False
-    url = f"{_PFREST_RELEASE_BASE}/pfSense-{version}-pkg-RESTAPI.pkg"
+    release, expected = pin
+    url = f"{_PFREST_RELEASE_BASE}/{release}/pfSense-{version}-pkg-RESTAPI.pkg"
     fd, tmp = tempfile.mkstemp(prefix="orbit-pfrest-", suffix=".pkg", dir="/tmp")
     os.close(fd)
     try:
         if not _download_verified(url, tmp, expected):
             return False
-        log.warning("relay: installing verified pfRest %s from %s", _PFREST_VERSION, url)
+        log.warning("relay: installing verified pfRest %s from %s", release, url)
         _run(["pkg-static", "add", tmp], timeout=180)
     finally:
         with contextlib.suppress(OSError):
