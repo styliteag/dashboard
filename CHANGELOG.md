@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.11.12] - 2026-12-15
+
 ### Fixed
 
 - pfSense 2.9.0, 2.9.1, 2.9.2 and 26.07–26.07.2: the firewall agent (4.2.25) can install the
