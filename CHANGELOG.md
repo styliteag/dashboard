@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.11.11] - 2026-12-15
+
 ### Fixed
 
 - Acking or snoozing an alert on the Alerts page now clears the instance's CRIT/WARN pill
